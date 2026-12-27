@@ -97,7 +97,7 @@ export function ExamTablesHub() {
       {/* Tables */}
       {filteredTables.length === 0 ? (
         <div className="rounded-2xl border border-black/[0.08] bg-white p-8 text-center text-sm text-[#7B746B] dark:border-white/[0.1] dark:bg-[#181B22] dark:text-[#9D978E]">
-          No tables match this filter yet. Chapters 10 &amp; 13 tables load in Part 2.
+          No tables match your search. Try clearing the search box or switching to All.
         </div>
       ) : (
         <div className="space-y-6">
