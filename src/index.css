@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #faf8f5;
+    --bg-surface: #f2ede6;
+    --bg-card: #ffffff;
+    --text-primary: #141413;
+    --text-secondary: #5c5750;
+    --text-muted: #7b746b;
+    --border-hairline: rgba(20, 20, 19, 0.08);
+    --accent-dot: #ec5228;
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-canvas: #101216;
+    --bg-surface: #181b22;
+    --bg-card: #1d212a;
+    --text-primary: #f3efe9;
+    --text-secondary: #c1bbb2;
+    --text-muted: #8f8a82;
+    --border-hairline: rgba(243, 239, 233, 0.1);
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Dot & Ring cursor active mode on desktop fine pointers */
+html.dot-ring-active,
+html.dot-ring-active body,
+html.dot-ring-active a,
+html.dot-ring-active button,
+html.dot-ring-active [role="button"],
+html.dot-ring-active label,
+html.dot-ring-active select {
+  cursor: none !important;
+}
+
+html.dot-ring-active input[type="text"],
+html.dot-ring-active input[type="search"],
+html.dot-ring-active textarea {
+  cursor: text !important;
+}
+
+/* Fluid bottom-up card entrance (backwards so hover transforms remain active) */
+@keyframes cardSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardSlideUp 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes gentleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-view-enter {
+  animation: gentleFadeIn 380ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 3D Flip card utilities for Flashcards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* View Transition API overrides for zero-buffer wavy theme transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Hide scrollbars cleanly for horizontal pill tab strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reading text sizing modes */
+.reader-sm {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.reader-md {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+.reader-lg {
+  font-size: 1.125rem;
+  line-height: 1.78;
+}
+
+/* Print utilities */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

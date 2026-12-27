@@ -1,0 +1,6 @@
+{
+  "name": "Global Marketing Study Guide",
+  "description": "Interactive exam preparation study guide for Global Marketing (Keegan & Green) covering Chapters 8, 9, 10, and 13 with verbatim Q&As, comparison tables, visual labs, flashcards, and quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
