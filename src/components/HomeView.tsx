@@ -244,12 +244,12 @@ export function HomeView({ isDark, bookmarkCount, onOpenChapter, onNavigate }: H
           })}
         </div>
 
-        {/* Quiet Part 2 status footer note */}
+        {/* Quiet complete status footer note */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-5 text-xs text-[#7B746B] dark:border-white/[0.08] dark:text-[#9D978E]">
           <div className="flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
             <span>
-              Part 1 build complete: Chapters 8 &amp; 9 verbatim Q&amp;As loaded. Chapters 10 &amp; 13 stubs are ready for Part 2; Interactive Labs 3 &amp; 4 are already live.
+              Complete exam guide: all {ALL_QUESTIONS.length} verbatim Q&amp;As across Chapters 8, 9, 10 &amp; 13, 4 closing Summary &amp; Key Takeaways sections, and 4 interactive visual labs.
             </span>
           </div>
           <span className="tabular-nums">100% offline · localStorage saved</span>
